@@ -9,6 +9,8 @@ import CustomerInformation from './components/landing-page/CustomerInformation';
 import CustomerInformationPopup from './components/landing-page/CustomerInformationPopup';
 import PaymentModule from './components/landing-page/PaymentModule';
 import ReviewPage from './components/landing-page/ReviewPage';
+import About from './components/landing-page/About';
+import Contact from './components/landing-page/Contact';
 
 const App = () => {
   return (
@@ -34,6 +36,10 @@ const App = () => {
         <Route path='/payment' element={<PaymentModule />} />
 
         <Route path='/review' element={<ReviewPage />} />
+        
+        <Route path='/about' element={<About />} />
+
+        <Route path='/contact' element={<Contact />} />
 
       </Routes>
 

@@ -19,7 +19,7 @@ const BookingPage = () => {
     );
 
     console.log(isAdmin);
-    console.log(searchData);
+    console.log(searchData);    
     console.log(carData);
     console.log(customer);
 

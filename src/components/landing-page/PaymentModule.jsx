@@ -1,11 +1,11 @@
 import React from "react";
 import axios from "axios";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const PaymentModule = () => {
 
     const location = useLocation();
-
+    const navigate = useNavigate();
     const isAdmin = location.state?.isAdmin;
     const searchData = location.state?.searchData;
     const carData = location.state?.car;
@@ -53,7 +53,18 @@ const PaymentModule = () => {
                             verifyPayload
                         );
 
-                        alert("Payment Successful");
+                        if (verifyResponse.data.paymentStatus == "SUCCESS") {
+
+                            navigate("/review", {
+                                state: {
+                                    booking: booking,
+                                    car: carData,
+                                    searchData: searchData,
+                                    payment: verifyResponse.data
+                                }
+                            });
+
+                        }
 
                         console.log("Verify Response", verifyResponse.data);
 
